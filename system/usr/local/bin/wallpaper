@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-WALLPAPER_COLLECTION=/usr/share/backgrounds/fall
+WALLPAPER_COLLECTION=/usr/share/backgrounds/winter
 
 if pkill -x -u "$(id -u)" 'swaybg|swayidle'; then
     sleep 0.2
