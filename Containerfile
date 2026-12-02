@@ -88,6 +88,7 @@ RUN dnf install -y \
         decibels \
         evince \
         pinta \
+        gimp \
         vlc \
         brave-browser \
         pavucontrol \
