@@ -141,6 +141,7 @@ RUN dnf copr enable \
 # Copy assets
 COPY --chmod=0644 system/usr/share/backgrounds/default.jpg /usr/share/backgrounds/default.jpg
 COPY --chmod=0644 system/usr/share/backgrounds/fall /usr/share/backgrounds/fall
+COPY --chmod=0644 system/usr/share/backgrounds/winter /usr/share/backgrounds/winter
 COPY --chmod=0644 system/usr/share/fonts/caskaydia-cove-nf /usr/share/fonts/caskaydia-cove-nf
 # COPY --chmod=0644 system/usr/share/fonts/noto-color-emoji /usr/share/fonts/noto-color-emoji
 RUN fc-cache -f /usr/share/fonts/caskaydia-cove-nf
