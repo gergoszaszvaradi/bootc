@@ -17,8 +17,8 @@ COPY --chmod=0644 system/etc/dnf/dnf.conf /etc/dnf/dnf.conf
 RUN dnf install -y dnf5-plugins \
     && dnf clean all
 RUN dnf install -y \
-        "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${FEDORA_VERSION}.noarch.rpm" \
-        "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VERSION}.noarch.rpm" \
+    "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${FEDORA_VERSION}.noarch.rpm" \
+    "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VERSION}.noarch.rpm" \
     && dnf clean all
 RUN dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys \
     && dnf clean all
@@ -27,19 +27,20 @@ RUN dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release
 
 # Install core packages
 RUN dnf install -y \
-        zsh \
-        wget \
-        jq \
-        fzf \
-        ripgrep \
-        btop \
-        greetd \
-        greetd-tuigreet \
-        gnome-keyring-pam \
-        kernel-modules-extra \
-        NetworkManager-wifi \
-        glibc-langpack-en \
-        stow \
+    zsh \
+    wget \
+    jq \
+    fzf \
+    ripgrep \
+    btop \
+    greetd \
+    greetd-tuigreet \
+    gnome-keyring-pam \
+    kernel-modules-extra \
+    NetworkManager-wifi \
+    bluez \
+    glibc-langpack-en \
+    stow \
     && dnf clean all
 
 # niri-git: 26.04 only does DMA-BUF screencasts, which breaks SHM-only
@@ -47,66 +48,67 @@ RUN dnf install -y \
 # priority=1 is required: the COPR's 0.0.git.NNNN versions sort below 26.04.
 # @todo: move back to the stock niri package once the fix is fully released.
 RUN printf '%s\n' \
-        '[copr:copr.fedorainfracloud.org:yalter:niri-git]' \
-        'name=Copr repo for niri-git owned by yalter' \
-        'baseurl=https://download.copr.fedorainfracloud.org/results/yalter/niri-git/fedora-$releasever-$basearch/' \
-        'type=rpm-md' \
-        'gpgcheck=1' \
-        'gpgkey=https://download.copr.fedorainfracloud.org/results/yalter/niri-git/pubkey.gpg' \
-        'repo_gpgcheck=0' \
-        'enabled=1' \
-        'enabled_metadata=1' \
-        'priority=1' \
-        > /etc/yum.repos.d/_copr_yalter_niri-git.repo \
+    '[copr:copr.fedorainfracloud.org:yalter:niri-git]' \
+    'name=Copr repo for niri-git owned by yalter' \
+    'baseurl=https://download.copr.fedorainfracloud.org/results/yalter/niri-git/fedora-$releasever-$basearch/' \
+    'type=rpm-md' \
+    'gpgcheck=1' \
+    'gpgkey=https://download.copr.fedorainfracloud.org/results/yalter/niri-git/pubkey.gpg' \
+    'repo_gpgcheck=0' \
+    'enabled=1' \
+    'enabled_metadata=1' \
+    'priority=1' \
+    > /etc/yum.repos.d/_copr_yalter_niri-git.repo \
     && dnf clean all
 
 # Install desktop packages
 RUN dnf install -y \
-        niri \
-        waybar \
-        zenity \
-        swaybg \
-        swayidle \
-        swaylock-effects \
-        SwayNotificationCenter \
-        playerctl \
-        grimshot \
-        adwaita-icon-theme \
-        google-noto-color-emoji-fonts \
-        xwayland-satellite \
-        xdg-desktop-portal \
-        xdg-desktop-portal-gtk \
-        \
-        alacritty \
-        nautilus \
-        solaar \
-        easyeffects \
-        gnome-calculator \
-        file-roller \
-        simple-scan \
-        loupe \
-        decibels \
-        evince \
-        pinta \
-        gimp \
-        vlc \
-        brave-browser \
-        pavucontrol \
-        stremio-service \
-        discord \
-        fragments \
+    niri \
+    waybar \
+    zenity \
+    swaybg \
+    swayidle \
+    swaylock-effects \
+    SwayNotificationCenter \
+    playerctl \
+    grimshot \
+    adwaita-icon-theme \
+    google-noto-color-emoji-fonts \
+    xwayland-satellite \
+    xdg-desktop-portal \
+    xdg-desktop-portal-gtk \
+    \
+    alacritty \
+    nautilus \
+    solaar \
+    easyeffects \
+    gnome-calculator \
+    file-roller \
+    simple-scan \
+    loupe \
+    decibels \
+    evince \
+    pinta \
+    gimp \
+    vlc \
+    brave-browser \
+    pavucontrol \
+    stremio-service \
+    discord \
+    fragments \
+    lutris \
     && dnf clean all
 
 # Install development packages
 RUN dnf install -y \
-        git \
-        gh \
-        clang \
-        clang-tools-extra \
-        gf \
-        toolbox \
-        zed \
-        golang-github-jesseduffield-lazygit \
+    git \
+    gh \
+    clang \
+    clang-tools-extra \
+    gf \
+    toolbox \
+    zed \
+    golang-github-jesseduffield-lazygit \
     && dnf clean all
 
 # Install MultiViewer for F1 (fetches latest RPM from their API)
@@ -118,24 +120,24 @@ RUN MULTIVIEWER_RPM_URL=$(curl -s https://api.multiviewer.app/api/v1/releases/la
 RUN wget -qO /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64 \
     && chmod 0755 /usr/local/bin/cosign
 RUN AGE_URL=$(curl -s https://api.github.com/repos/FiloSottile/age/releases/latest \
-        | jq -r '.assets[] | select(.name | endswith("linux-amd64.tar.gz")) | .browser_download_url') \
+    | jq -r '.assets[] | select(.name | endswith("linux-amd64.tar.gz")) | .browser_download_url') \
     && wget -qO- "${AGE_URL}" | tar -xz -C /usr/local/bin --strip-components=1 age/age age/age-keygen \
     && chmod 0755 /usr/local/bin/age /usr/local/bin/age-keygen
 RUN SOPS_URL=$(curl -s https://api.github.com/repos/getsops/sops/releases/latest \
-        | jq -r '.assets[] | select(.name | endswith("linux.amd64")) | .browser_download_url') \
+    | jq -r '.assets[] | select(.name | endswith("linux.amd64")) | .browser_download_url') \
     && wget -qO /usr/local/bin/sops "${SOPS_URL}" \
     && chmod 0755 /usr/local/bin/sops
 
 # Install gaming packages
 RUN dnf install -y \
-        steam \
-        protontricks \
+    steam \
+    protontricks \
     && dnf clean all
 
 RUN dnf copr enable \
-        atim/xpadneo \
+    atim/xpadneo \
     && dnf install -y \
-        xpadneo \
+    xpadneo \
     && dnf clean all
 
 # Copy assets
@@ -156,6 +158,7 @@ COPY --chmod=0644 home/fuzzel/.config/fuzzel/ /etc/xdg/fuzzel/
 
 # Set bluetooth configuration
 COPY --chmod=0644 system/etc/bluetooth/main.conf /etc/bluetooth/main.conf
+RUN systemctl enable bluetooth.service
 
 # Set dconf system defaults
 COPY --chmod=0644 system/etc/dconf/profile/user /etc/dconf/profile/user
