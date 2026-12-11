@@ -41,9 +41,6 @@ RUN dnf install -y \
     bluez \
     glibc-langpack-en \
     stow \
-    xrandr \
-    vulkan-tools \
-    pciutils \
     && dnf clean all
 
 # niri-git: 26.04 only does DMA-BUF screencasts, which breaks SHM-only
@@ -99,7 +96,7 @@ RUN dnf install -y \
     stremio-service \
     discord \
     fragments \
-    lutris \
+    bottles \
     && dnf clean all
 
 # Install development packages
