@@ -81,6 +81,8 @@ RUN dnf copr enable \
     xdg-desktop-portal-gtk \
     gnome-keyring-pam \
     xpadneo \
+    solaar \
+    easyeffects \
     \
     alacritty \
     distrobox \
