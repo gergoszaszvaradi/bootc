@@ -1,0 +1,34 @@
+#!/bin/bash
+set -euo pipefail
+
+# Disable the named ACPI wakeup sources.
+#
+# Writing a device name to /proc/acpi/wakeup TOGGLES its state rather than
+# setting it, so an unconditional `echo NAME > /proc/acpi/wakeup` re-enables
+# the source whenever it is already disabled (e.g. because firmware left it
+# that way, or because this ran twice). Only write when it is enabled.
+
+if [[ ! -e /proc/acpi/wakeup ]]; then
+    echo "/proc/acpi/wakeup not present, nothing to do."
+    exit 0
+fi
+
+for device in "$@"; do
+    status=$(awk -v dev="$device" '$1 == dev { print $3; exit }' /proc/acpi/wakeup)
+
+    case "${status#\*}" in
+        enabled)
+            echo "$device" > /proc/acpi/wakeup
+            echo "$device: wakeup disabled"
+            ;;
+        disabled)
+            echo "$device: already disabled"
+            ;;
+        "")
+            echo "$device: not present on this system, skipping" >&2
+            ;;
+        *)
+            echo "$device: unexpected status '$status', skipping" >&2
+            ;;
+    esac
+done

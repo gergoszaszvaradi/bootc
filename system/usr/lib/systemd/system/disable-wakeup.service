@@ -1,10 +1,15 @@
 [Unit]
-Description=Disable GPP0 and XHC0 ACPI wakeup sources
+Description=Disable spurious ACPI wakeup sources
 After=local-fs.target
+ConditionPathExists=/proc/acpi/wakeup
 
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c "echo GPP0 > /proc/acpi/wakeup && echo XHC0 > /proc/acpi/wakeup"
+RemainAfterExit=yes
+# PTXH = pci:0000:02:00.0, the xHCI controller the keyboard/mouse/BT hang off.
+# XHC0 = pci:0000:0a:00.3 and GPP0 = pci:0000:00:01.1 are already disabled by
+# firmware, but are listed so the state is asserted rather than assumed.
+ExecStart=/usr/local/bin/disable-acpi-wakeup PTXH XHC0 GPP0
 
 [Install]
 WantedBy=multi-user.target
