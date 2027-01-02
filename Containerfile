@@ -127,7 +127,7 @@ RUN systemctl mask bootc-fetch-apply-updates.timer
 RUN systemctl mask bootc-fetch-apply-updates.service
 
 # Copy distrobox config
-COPY --chmod=0644 system/usr/lib/distrobox/ /usr/lib/distrobox/
+COPY --chmod=0644 system/etc/distrobox/ /etc/distrobox/
 
 # Copy local scripts
 COPY --chmod=0755 system/usr/local/bin/ /usr/local/bin/
